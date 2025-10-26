@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KING ❤️ Ana Alice 💖 — Nosso Site</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --accent:#ff66b2;
+      --accent-2:#ff3385;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.7);
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.09);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #fff 50%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* Header / Nav */
+    header{
+      position:fixed;
+      left:0;right:0;top:0;
+      height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 20px;
+      backdrop-filter: blur(6px);
+      background:linear-gradient(90deg, rgba(255,153,204,0.16), rgba(255,102,178,0.06));
+      z-index:30;
+      border-bottom:1px solid rgba(255,255,255,0.3);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo {
+      width:46px;height:46px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+      box-shadow: 0 6px 18px rgba(255,51,133,0.18);
+      font-family: 'Great Vibes', cursive;
+    }
+    .brand h1{font-size:1.05rem;margin:0;color:#111}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#333;text-decoration:none;padding:6px 10px;border-radius:10px;font-weight:500}
+    nav a:hover{background:rgba(255,102,178,0.08)}
+
+    /* HERO / Parallax Banner */
+    .hero{
+      height:70vh;
+      min-height:420px;
+      width:100%;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background-image: url('foto1.jpg');
+      background-size:cover;
+      background-position:center center;
+      transform:translateY(0);
+      transition: transform 0.25s linear;
+      will-change: transform;
+      filter:contrast(1.02) saturate(1.05);
+    }
+    /* soft overlay */
+    .hero::after{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(255,153,204,0.15), rgba(255,102,178,0.10));
+    }
+    .hero-inner{
+      position:relative;z-index:2;
+      text-align:center;color:#fff;padding:20px;
+      max-width:960px;margin:0 16px;
+    }
+    .title{
+      font-family: 'Great Vibes', cursive;
+      font-size:3.2rem;line-height:1;
+      margin:0 0 6px;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.25);
+      letter-spacing:1px;
+    }
+    .subtitle{
+      font-weight:500;margin:0;font-size:1.05rem;
+      color:rgba(255,255,255,0.95);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    }
+    .cta{
+      margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    }
+    .btn{
+      background:var(--accent);
+      color:white;padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:600;
+      box-shadow: 0 6px 20px rgba(255,102,178,0.18);transition:transform .18s ease,box-shadow .18s;
+    }
+    .btn.secondary{background:transparent;color:white;border:1px solid rgba(255,255,255,0.18)}
+    .btn:hover{transform:translateY(-4px)}
+
+    /* Main layout */
+    main{margin-top:80px;padding:28px 18px 60px}
+    .container{max-width:1100px;margin:0 auto}
+
+    /* Cards */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:20px;
+      align-items:start;
+    }
+    .card{
+      grid-column:span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.92));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--card-shadow);
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    @media(min-width:768px){
+      .card.half{grid-column:span 6}
+      .card.third{grid-column:span 4}
+    }
+
+    /* Reasons list */
+    .reasons ul{list-style:none;padding:0;margin:10px 0 0}
+    .reasons li{
+      display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;
+      transition:background .15s; margin-bottom:8px;
+    }
+    .reasons li:hover{background:rgba(255,102,178,0.04)}
+    .dot{min-width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Gallery */
+    .gallery{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+    .gallery .thumb{width:100%;max-width:320px;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.10)}
+    .gallery img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .28s}
+    .gallery .thumb:hover img{transform:scale(1.04)}
+
+    /* Lightbox modal */
+    .lightbox{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+      background:rgba(10,10,10,0.65);z-index:80;padding:24px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:92%;max-height:84%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+    /* Timeline */
+    .timeline{display:grid;gap:12px}
+    .event{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:linear-gradient(180deg, #fff, #fff);border:1px solid rgba(0,0,0,0.03)}
+    .event .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+
+    /* Floating hearts container */
+    .hearts{
+      position:fixed;right:12px;bottom:12px;z-index:60;pointer-events:none;
+      width:180px;height:260px;overflow:visible;
+    }
+    .heart{
+      position:absolute;width:18px;height:18px;background:var(--accent);
+      transform:rotate(45deg);left:50%;bottom:0;
+      border-radius:3px;
+      box-shadow:0 6px 18px rgba(255,51,133,0.25);
+      animation:floatUp 4200ms linear forwards, pop .35s ease forwards;
+      opacity:0;
+      will-change:transform,opacity;
+    }
+    .heart::before,.heart::after{
+      content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:inherit;top:-9px;left:0;
+    }
+    .heart::after{left:9px;top:0}
+
+    @keyframes floatUp{
+      0%{opacity:0; transform:translateY(0) scale(0.8) rotate(45deg)}
+      10%{opacity:1}
+      100%{opacity:0; transform:translateY(-360px) translateX(-40px) scale(1.12) rotate(45deg)}
+    }
+    @keyframes pop{
+      0%{transform:scale(0.2) rotate(45deg)}
+      70%{transform:scale(1.03) rotate(45deg)}
+      100%{transform:scale(1) rotate(45deg)}
+    }
+
+    /* Footer */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.95rem;padding:28px 6px}
+
+    /* small screens tweaks */
+    @media(max-width:520px){
+      .title{font-size:2.2rem}
+      .hero{height:56vh;min-height:340px}
+      .brand h1{font-size:0.95rem}
+      header{padding:8px 12px;height:64px}
+    }
+  </style>
+</head>
+<body>
+
+  <header role="banner">
+    <div class="brand">
+      <div class="logo">K♡A</div>
+      <div>
+        <h1 style="margin:0">KING ❤️ Ana Alice 💖</h1>
+        <div style="font-size:12px;color:var(--muted)">Nosso cantinho</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegação">
+      <a href="#nossa-historia">Nossa História</a>
+      <a href="#momentos">Momentos</a>
+      <a href="#musica">Música</a>
+      <a href="#contato" class="btn" style="padding:8px 12px;background:var(--accent)">Compartilhar</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-label="Banner principal">
+    <div class="hero-inner container">
+      <div class="title">Para sempre nós ✨</div>
+      <p class="subtitle">Cada foto, cada abraço e cada risada — um capítulo que eu guardo com carinho.</p>
+      <div class="cta">
+        <button class="btn" id="scroll-history">Nossa História</button>
+        <button class="btn secondary" id="play-music">Ouvir nossa música</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" role="main">
+    <div class="grid">
+
+      <!-- Card: Intro -->
+      <section class="card half" aria-labelledby="intro-title">
+        <h2 id="intro-title">Oi, meu amor! ✨</h2>
+        <p style="color:var(--muted)">Este site é só pra lembrar como você é especial e importante na minha vida. Aqui eu guardo nossos momentos, músicas e todas as frases que me fazem pensar em você.</p>
+
+        <div style="margin-top:12px" class="reasons">
+          <h3 style="margin:6px 0 10px">Por que te amo</h3>
+          <ul>
+            <li><div class="dot">1</div><div><strong>Teu sorriso</strong><div style="color:var(--muted);font-size:0.95rem">Ilumina dias cinza.</div></div></li>
+            <li><div class="dot">2</div><div><strong>Teu abraço</strong><div style="color:var(--muted);font-size:0.95rem">Faz o mundo parar.</div></div></li>
+            <li><div class="dot">3</div><div><strong>Teu apoio</strong><div style="color:var(--muted);font-size:0.95rem">Me torna mais forte.</div></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Card: Music -->
+      <section class="card half" id="musica" aria-labelledby="musica-title">
+        <h3 id="musica-title">Nossa música 🎧</h3>
+        <p style="color:var(--muted)">Aperta play e deixa tocar — que essa música seja trilha dos nossos melhores dias.</p>
+
+        <!-- Responsive iframe -->
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-top:12px">
+          <iframe id="ytplayer" src="https://www.youtube.com/embed/caQbPskYqXk" title="Nossa música" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border-radius:12px" allowfullscreen></iframe>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="btn-like">💘 Curti</button>
+          <button class="btn secondary" id="btn-share">🔗 Copiar link</button>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="card" id="momentos" aria-labelledby="momentos-title">
+        <h3 id="momentos-title">Momentos do nosso caos lindo 😜</h3>
+        <p style="color:var(--muted)">Algumas fotos que eu guardo com carinho.</p>
+
+        <div class="gallery" role="list" aria-label="Galeria de fotos">
+          <div class="thumb" role="listitem" tabindex="0" data-src="foto1.jpg" aria-label="Foto 1">
+            <img src="foto1.jpg" alt="Foto principal do casal (banner)">
+          </div>
+          <div class="thumb" role="listitem" tabindex="0" data-src="foto2.jpg" aria-label="Foto 2">
+            <img src="foto2.jpg" alt="Abraço especial">
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline / Nossa História -->
+      <section class="card" id="nossa-historia" aria-labelledby="hist-title">
+        <h3 id="hist-title">Nossa História 💌</h3>
+        <p style="color:var(--muted)">Do primeiro olhar ao abraço mais apertado — aqui estão os momentos que merecem ser lembrados.</p>
+
+        <div class="timeline" style="margin-top:12px">
+          <div class="event">
+            <div class="mark">📅</div>
+            <div>
+              <strong>Como começou</strong>
+              <div style="color:var(--muted)">Aquele dia inesperado que virou destino.</div>
+            </div>
+          </div>
+
+          <div class="event">
+            <div class="mark">🎉</div>
+            <div>
+              <strong>Primeira aventura</strong>
+              <div style="color:var(--muted)">Risadas, tinta e muita zoeira — inesquecível.</div>
+            </div>
+          </div>
+
+          <div class="event">
+            <div class="mark">🤝</div>
+            <div>
+              <strong>Promessa</strong>
+              <div style="color:var(--muted)">Prometi estar contigo nos dias bons e ruins.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive phrase & contact -->
+      <section class="card half" aria-labelledby="frase-title">
+        <h3 id="frase-title">Frase do dia ❤️</h3>
+        <p id="frase-text" style="font-size:1.05rem;margin:10px 0;color:var(--muted)">Clique no botão pra ver uma frase especial.</p>
+        <div style="display:flex;gap:10px">
+          <button class="btn" id="fraseBtn">Gerar frase</button>
+          <button class="btn secondary" id="save-frase">Salvar</button>
+        </div>
+      </section>
+
+      <section class="card half" id="contato" aria-labelledby="contato-title">
+        <h3 id="contato-title">Compartilhar</h3>
+        <p style="color:var(--muted)">Quer mandar isso pra ela? Use o botão pra copiar o link (se você colocar online) ou envie o arquivo HTML direto.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="download-html">Baixar .html</button>
+          <button class="btn secondary" id="open-on-phone">Abrir no navegador</button>
+        </div>
+      </section>
+
+    </div> <!-- grid -->
+  </main>
+
+  <footer>
+    Feito com ❤️ por KING — toque para lembrar que eu te amo.
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <img src="" alt="Foto ampliada" id="lightbox-img">
+  </div>
+
+  <!-- Floating hearts -->
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    /* Parallax subtle effect */
+    (function(){
+      const hero = document.querySelector('.hero');
+      window.addEventListener('scroll', () => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.transform = `translateY(${Math.min(-rect.top*0.02, 20)}px)`;
+      });
+    })();
+
+    /* Lightbox gallery */
+    (function(){
+      const thumbs = document.querySelectorAll('.thumb');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+
+      thumbs.forEach(t => {
+        t.addEventListener('click', open);
+        t.addEventListener('keypress', (e)=>{ if(e.key === 'Enter') open.call(t) });
+      });
+
+      function open(){
+        const src = this.getAttribute('data-src');
+        lbImg.src = src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden','false');
+      }
+
+      lightbox.addEventListener('click', (e)=>{
+        if(e.target === lightbox || e.target === lbImg) {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden','true');
+          lbImg.src='';
+        }
+      });
+
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; }});
+    })();
+
+    /* Floating hearts generator */
+    (function(){
+      const container = document.getElementById('hearts');
+
+      function spawnHeart(){
+        const h = document.createElement('span');
+        h.className = 'heart';
+        const size = 10 + Math.random()*22;
+        h.style.width = size + 'px';
+        h.style.height = size + 'px';
+        h.style.left = (10 + Math.random()*80) + '%';
+        h.style.bottom = '-10px';
+        h.style.animationDuration = (3500 + Math.random()*2000) + 'ms';
+        h.style.background = `linear-gradient(135deg, ${randomColor()}, ${randomColor(0.6)})`;
+        container.appendChild(h);
+        setTimeout(()=> h.remove(), 6500);
+      }
+
+      function randomColor(alpha=1){
+        const variants = [
+          `rgba(255,102,178,${alpha})`,
+          `rgba(255,153,204,${alpha})`,
+          `rgba(255,77,166,${alpha})`,
+          `rgba(255,51,133,${alpha})`
+        ];
+        return variants[Math.floor(Math.random()*variants.length)];
+      }
+
+      // spawn hearts every ~700ms
+      setInterval(spawnHeart, 700);
+    })();
+
+    /* Frases interativas + typed effect */
+    (function(){
+      const frases = [
+        "Você é o meu lugar favorito no mundo ❤️",
+        "Cada dia contigo é a melhor surpresa ✨",
+        "No teu abraço eu encontro paz e coragem 💫",
+        "Te amar é a minha maior aventura 🌍"
+      ];
+      const btn = document.getElementById('fraseBtn');
+      const p = document.getElementById('frase-text');
+
+      btn.addEventListener('click', () => {
+        const rand = frases[Math.floor(Math.random()*frases.length)];
+        typeText(rand, p);
+      });
+
+      function typeText(text, el){
+        el.textContent = '';
+        el.style.color = '#ff3385';
+        let i=0;
+        const id = setInterval(()=> {
+          el.textContent += text[i++] || '';
+          if(i > text.length) clearInterval(id);
+        }, 28);
+      }
+    })();
+
+    /* Buttons: copy link, download html (basic), small UX */
+    (function(){
+      document.getElementById('btn-share').addEventListener('click', async ()=>{
+        const url = location.href;
+        try{
+          await navigator.clipboard.writeText(url);
+          alert('Link copiado! Você pode colar e enviar pra ela :)');
+        }catch(e){
+          prompt('Copie este link:', url);
+        }
+      });
+
+      document.getElementById('btn-like').addEventListener('click', ()=>{
+        alert('Te amo também. 💘');
+      });
+
+      /* download current HTML as file */
+      document.getElementById('download-html').addEventListener('click', ()=>{
+        const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+        const blob = new Blob([html], {type:'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'site-ana-alice.html';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      /* open on phone fallback */
+      document.getElementById('open-on-phone').addEventListener('click', ()=>{
+        alert('Se você estiver no celular, apenas abra o arquivo index.html no navegador. Se quiser online, posso te guiar a subir no GitHub Pages.');
+      });
+
+      /* scroll to history */
+      document.getElementById('scroll-history').addEventListener('click', ()=>{
+        document.getElementById('nossa-historia').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+
+      /* play music button: focus the iframe (no autoplay) */
+      document.getElementById('play-music').addEventListener('click', ()=>{
+        document.getElementById('ytplayer').scrollIntoView({behavior:'smooth', block:'center'});
+      });
+
+      /* save phrase -> stores last phrase to localStorage */
+      document.getElementById('save-frase').addEventListener('click', ()=>{
+        const txt = document.getElementById('frase-text').textContent;
+        if(!txt || txt.trim().length < 3) return alert('Gere uma frase primeiro.');
+        localStorage.setItem('frase-guardada', txt);
+        alert('Frase salva no navegador!');
+      });
+
+      // on load, restore saved phrase if exists
+      window.addEventListener('load', ()=>{
+        const saved = localStorage.getItem('frase-guardada');
+        if(saved) document.getElementById('frase-text').textContent = saved;
+      });
+    })();
+
+    /* Accessibility hint: close lightbox with escape already implemented */
+  </script>
+</body>
+</html>
